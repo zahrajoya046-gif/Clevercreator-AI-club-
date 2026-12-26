@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clever Creator AI Club — Building AI Skills, Connecting Ideas, Creating Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-deep: #070913;
+      --bg-surface: #0e1326;
+      --bg-card: #141a33;
+      --bg-card-hover: #1b2244;
+      --border: rgba(139, 92, 246, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.4);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --primary-glow: rgba(139, 92, 246, 0.35);
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --gradient-main: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #38bdf8 100%);
+      --gradient-card: linear-gradient(180deg, rgba(20, 26, 51, 0.9) 0%, rgba(14, 19, 38, 0.95) 100%);
+      --gradient-glow: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 80%);
+      --radius: 16px;
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Background FX */
+    .bg-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        radial-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-glow-1 {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(56, 189, 248, 0.03) 60%, transparent 80%);
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+      top: 40%;
+      right: -150px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Navigation Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7, 9, 19, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--gradient-main);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-main);
+      color: white;
+      box-shadow: 0 4px 22px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 170px 32px 100px;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 15px 1fr;
+      gap: 30px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      color: white;
+    }
+
+    .hero h1 span {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Terminal & Visual Container */
+    .hero-visual {
+      position: relative;
+      grid-column: 3;
+    }
+
+    .ai-terminal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+
+    .code-keyword { color: #c4b5fd; }
+    .code-string { color: #34d399; }
+    .code-func { color: #38bdf8; }
+    .code-comment { color: #64748b; font-style: italic; }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(14, 19, 38, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-badge.b1 {
+      top: -24px;
+      right: -20px;
+    }
+
+    .floating-badge.b2 {
+      bottom: -24px;
+      left: -20px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Section Global */
+    section {
+      padding: 100px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 64px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* About Us */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 14px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+
+    .feature-mini-card:hover {
+      border-color: var(--primary);
+      transform: translateX(6px);
+      background: var(--bg-card-hover);
+    }
+
+    .mini-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(139, 92, 246, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .mini-icon.cyan {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .mini-icon.blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+    }
+
+    .mini-content h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .mini-content p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* What We Offer (Card Grid) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .offer-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gradient-main);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .offer-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(139, 92, 246, 0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .offer-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .offer-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Benefits Split Section */
+    .benefits-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .benefits-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      transition: border-color 0.3s ease;
+    }
+
+    .benefits-box:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+
+    .benefits-box h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .benefits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Registration Form Section */
+    .form-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Form Success Alert */
+    .toast-success {
+      display: none;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      padding: 18px 22px;
+      border-radius: 12px;
+      color: #34d399;
+      margin-bottom: 24px;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    /* FAQ Section */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.active {
+      border-color: var(--primary);
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: white;
+    }
+
+    .faq-question i {
+      transition: transform 0.3s ease;
+      color: var(--primary);
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 250px;
+      padding-bottom: 20px;
+    }
+
+    /* Contact Banner */
+    .contact-banner {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(56, 189, 248, 0.1) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: var(--radius);
+      padding: 60px 40px;
+      text-align: center;
+      margin: 0 32px 80px;
+      max-width: 1216px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-banner h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: white;
+    }
+
+    .contact-banner p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 80px 32px 40px;
+    }
+
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col ul a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive CSS Rules */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 140px;
+        text-align: center;
+      }
+      .hero-content {
+        align-items: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .hero-visual {
+        grid-column: 1;
+        margin-top: 20px;
+      }
+      .about-grid, .benefits-container, .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-outline {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+      .form-wrapper {
+        padding: 24px;
+      }
+      .contact-banner {
+        padding: 36px 20px;
+      }
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i data-lucide="cpu" style="width: 22px; height: 22px;"></i>
+        </div>
+        Clever Creator AI Club
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#offerings">What We Offer</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#register" class="btn btn-outline btn-sm">Partner With Us</a>
+        <a href="#register" class="btn btn-primary btn-sm">Explore Community</a>
+        <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Navigation">
+          <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge-pill">
+        <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+        Global AI Education & Innovation Hub
+      </div>
+      <h1>Welcome to <span>Clever Creator AI Club</span></h1>
+      <p style="font-weight: 600; color: #e2e8f0; font-size: 1.25rem;">Building AI Skills. Connecting Ideas. Creating Opportunities.</p>
+      <p>Clever Creator AI Club empowers universities, educational institutions, organizations, professors, and students to explore, build, and lead in the Artificial Intelligence era.</p>
+      <div class="hero-buttons">
+        <a href="#register" class="btn btn-primary">
+          Become a Partner
+          <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="#offerings" class="btn btn-outline">Explore Our Community</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>150+</h3>
+          <p>Partner Universities</p>
+        </div>
+        <div class="stat-item">
+          <h3>25,000+</h3>
+          <p>Active Student Members</p>
+        </div>
+        <div class="stat-item">
+          <h3>500+</h3>
+          <p>Workshops & Hackathons</p>
+        </div>
+      </div>
+    </div>
+    
+    <div></div><!-- Spacer column -->
+
+    <div class="hero-visual">
+      <div class="ai-terminal-card">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">clever-creator-core.ai</div>
+        </div>
+        <div class="code-block">
+          <span class="code-keyword">import</span> ai_community <span class="code-keyword">as</span> cc<br><br>
+          <span class="code-comment"># Initialize Campus AI Chapter</span><br>
+          chapter = cc.<span class="code-func">EstablishClub</span>(<br>
+          &nbsp;&nbsp;institution=<span class="code-string">"Global University"</span>,<br>
+          &nbsp;&nbsp;focus=<span class="code-string">"Practical AI & Innovation"</span>,<br>
+          &nbsp;&nbsp;mentorship=<span class="code-keyword">True</span><br>
+          )<br><br>
+          chapter.<span class="code-func">deploy_future_leaders</span>()
+        </div>
+      </div>
+      <div class="floating-badge b1">
+        <i data-lucide="shield-check" style="width: 22px; height: 22px; color: #10b981;"></i>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Verified Partner</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Global AI Education Charter</div>
+        </div>
+      </div>
+      <div class="floating-badge b2">
+        <i data-lucide="zap" style="width: 22px; height: 22px; color: #38bdf8;"></i>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Hands-on Workshops</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Practical LLMs & Engineering</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about">
+    <div class="section-header">
+      <h2>About Clever Creator AI Club</h2>
+      <p>Democratizing AI education and fostering hands-on innovation for students, educators, and organizations worldwide.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 20px; line-height: 1.3; color: white;">Bridging Academic Foundations & Real-World AI Engineering</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Founded with a core vision to make artificial intelligence accessible, ethical, and practical, Clever Creator AI Club collaborates with universities and global educational institutions to launch thriving campus chapters.</p>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Our mission is to cultivate technical fluency, critical thinking, and collaborative problem-solving among students—regardless of their prior programming background—preparing them for high-impact careers in technology.</p>
+        <a href="#register" class="btn btn-primary">Establish a Chapter Today</a>
+      </div>
+      <div class="about-card-stack">
+        <div class="feature-mini-card">
+          <div class="mini-icon">
+            <i data-lucide="target" style="width: 24px; height: 24px;"></i>
+          </div>
+          <div class="mini-content">
+            <h4>Our Mission</h4>
+            <p>To equip students and educators with practical AI skills, fostering ethical deployment and groundbreaking technological solutions.</p>
+          </div>
+        </div>
+        <div class="feature-mini-card">
+          <div class="mini-icon cyan">
+            <i data-lucide="eye" style="width: 24px; height: 24px;"></i>
+          </div>
+          <div class="mini-content">
+            <h4>Our Vision</h4>
+            <p>A connected global network where every institution hosts an active AI innovation hub linking learners, academics, and industry experts.</p>
+          </div>
+        </div>
+        <div class="feature-mini-card">
+          <div class="mini-icon blue">
+            <i data-lucide="globe" style="width: 24px; height: 24px;"></i>
+          </div>
+          <div class="mini-content">
+            <h4>Global Impact</h4>
+            <p>Bridging the technological divide through structured curricula, global hackathons, and industry-backed mentorship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Offer -->
+  <section id="offerings">
+    <div class="section-header">
+      <h2>What We Offer</h2>
+      <p>Comprehensive programs and resources designed to launch a world-class AI ecosystem at your institution.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="book-open" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>AI Education & Training</h3>
+        <p>Structured learning pathways covering AI fundamentals, prompt engineering, generative AI, machine learning frameworks, and ethical AI deployment.</p>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="cpu" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>Practical AI Workshops</h3>
+        <p>Interactive coding sessions, API integrations, and model fine-tuning masterclasses led by experienced AI engineers and researchers.</p>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="rocket" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>AI Projects & Innovation</h3>
+        <p>Project incubation support for student-led AI startups, research initiatives, and solving real-world institutional challenges.</p>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="lightbulb" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>Technology Awareness</h3>
+        <p>Seminars and panels discussing AI ethics, future-of-work trends, automation governance, and responsible artificial intelligence.</p>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="users" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>Networking & Collaboration</h3>
+        <p>Cross-university collaboration opportunities, international hackathons, open-source projects, and student exchange initiatives.</p>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">
+          <i data-lucide="award" style="width: 26px; height: 26px;"></i>
+        </div>
+        <h3>Resources & Mentorship</h3>
+        <p>Access to learning repositories, cloud credits, expert office hours, resume reviews, and direct career placement assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits">
+    <div class="section-header">
+      <h2>Institutional & Student Growth</h2>
+      <p>Discover how partnering with Clever Creator AI Club transforms institutional reputation and student careers.</p>
+    </div>
+    <div class="benefits-container">
+      <div class="benefits-box">
+        <h3>
+          <i data-lucide="building-2" style="color: var(--primary); width: 28px; height: 28px;"></i>
+          Benefits for Universities & Organizations
+        </h3>
+        <ul class="benefits-list">
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Establish an official, turnkey AI Club within your institution.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Provide students with cutting-edge AI tools and practical learning opportunities.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Organize expert AI workshops, guest lectures, and educational sessions.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Encourage student-led research, innovation, and practical project development.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Connect your campus directly with a global network of AI leaders and peers.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Support digital skills development across non-technical and technical faculties alike.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Build a vibrant, forward-looking AI-focused learning environment.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="benefits-box">
+        <h3>
+          <i data-lucide="graduation-cap" style="color: var(--accent-cyan); width: 28px; height: 28px;"></i>
+          Benefits for Students & Members
+        </h3>
+        <ul class="benefits-list">
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Learn and experiment with state-of-the-art AI tools, LLMs, and frameworks.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Develop market-ready, practical AI engineering and prompt design skills.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Participate in real-world hackathons, open-source projects, and code sprints.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Collaborate with passionate AI creators, researchers, and mentors globally.</span>
+          </li>
+          <li>
+            <div class="check-icon"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+            <span>Explore future career pathways, internship placements, and startup incubation.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership & Registration Form -->
+  <section id="register">
+    <div class="section-header">
+      <h2>Partnership & Registration</h2>
+      <p>Professors, university representatives, organization leaders, and interested students can register their interest below.</p>
+    </div>
+    <div class="form-wrapper">
+      <div class="toast-success" id="successToast">
+        <i data-lucide="check-circle" style="width: 24px; height: 24px; flex-shrink: 0;"></i>
+        <span>Thank you for your submission! Our global onboarding team will contact you within 24 hours.</span>
+      </div>
+      <form id="partnerForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" required placeholder="e.g. Dr. Alex Mercer">
+          </div>
+          <div class="form-group">
+            <label for="email">Professional Email Address *</label>
+            <input type="email" id="email" required placeholder="alex.mercer@university.edu">
+          </div>
+          <div class="form-group">
+            <label for="orgName">University or Organization Name *</label>
+            <input type="text" id="orgName" required placeholder="e.g. Stanford University">
+          </div>
+          <div class="form-group">
+            <label for="country">Country *</label>
+            <input type="text" id="country" required placeholder="e.g. United States">
+          </div>
+          <div class="form-group">
+            <label for="position">Your Position *</label>
+            <select id="position" required>
+              <option value="">Select your position...</option>
+              <option value="Professor">Professor / Faculty Member</option>
+              <option value="University Administrator">University Administrator</option>
+              <option value="Organization Representative">Organization Representative</option>
+              <option value="Student">Student / Chapter Founder</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="interest">What Are You Interested In? *</label>
+            <select id="interest" required>
+              <option value="">Select primary interest...</option>
+              <option value="Establishing an AI Club">Establishing an AI Club</option>
+              <option value="Institutional Partnership">Institutional Partnership</option>
+              <option value="Joining the Community">Joining the Community</option>
+              <option value="Organizing Workshops">Organizing Workshops</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">Additional Message</label>
+            <textarea id="message" placeholder="Share any specific goals, student body size, or inquiries..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+          Submit Your Interest
+          <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+      <p>Answers to common questions regarding chapter setup, institutional partnerships, and student membership.</p>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How do I establish an official Clever Creator AI Club at my university?</span>
+          <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+        </div>
+        <div class="faq-answer">
+          Simply fill out our partnership form above selecting "Establishing an AI Club". Our chapter onboarding team will schedule an introductory call to provide you with startup toolkits, curricular guidelines, and official charter approval.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Are there any fees associated with setting up a campus chapter?</span>
+          <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+        </div>
+        <div class="faq-answer">
+          Standard institutional chapter registration and student membership are completely free. We are dedicated to democratizing AI education worldwide. Customized enterprise tiers are available for universities requesting specialized server infrastructure.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can individual students join if their university doesn't have a chapter yet?</span>
+          <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+        </div>
+        <div class="faq-answer">
+          Absolutely! Students can join our global digital community directly. We also provide step-by-step guidance and resources for motivated students who wish to initiate a new chapter on their campus.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What support is provided for hosting campus AI workshops?</span>
+          <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+        </div>
+        <div class="faq-answer">
+          We provide ready-to-present slide decks, hands-on Jupyter / Google Colab notebooks, coding challenges, expert guest speaker connections, and promotional graphic assets for all accredited club workshops.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Is coding experience required to join the club?</span>
+          <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+        </div>
+        <div class="faq-answer">
+          No prior coding experience is required! We offer beginner-friendly tracks in prompt engineering, AI ethics, and non-code AI tools alongside advanced machine learning pathways for experienced programmers.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Banner -->
+  <div class="contact-banner">
+    <h2>Ready to Shape the Future of AI Education?</h2>
+    <p>Get in touch with our global leadership team today to bring world-class AI learning opportunities to your institution.</p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="mailto:contact@clevercreator.ai" class="btn btn-primary">
+        <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+        contact@clevercreator.ai
+      </a>
+      <a href="#register" class="btn btn-outline">
+        <i data-lucide="message-square" style="width: 18px; height: 18px;"></i>
+        Schedule a Call
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <a href="#" class="logo" style="margin-bottom: 16px; display: inline-flex;">
+          <div class="logo-icon" style="width: 34px; height: 34px;">
+            <i data-lucide="cpu" style="width: 18px; height: 18px;"></i>
+          </div>
+          Clever Creator AI Club
+        </a>
+        <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 320px; margin-bottom: 20px;">
+          Empowering universities, professors, and students to explore, build, and lead in Artificial Intelligence.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" style="width: 16px; height: 16px;"></i></a>
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin" style="width: 16px; height: 16px;"></i></a>
+          <a href="#" class="social-icon" aria-label="GitHub"><i data-lucide="github" style="width: 16px; height: 16px;"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><i data-lucide="youtube" style="width: 16px; height: 16px;"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#offerings">What We Offer</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="#register">Join Community</a></li>
+          <li><a href="#faq">FAQ & Support</a></li>
+          <li><a href="#">Global Hackathons</a></li>
+          <li><a href="#">Research Grants</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Code of Conduct</a></li>
+          <li><a href="#">Institutional Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Clever Creator AI Club. All rights reserved.</div>
+      <div>Building AI Skills & Global Opportunities</div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('active');
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Form submission handler
+    const form = document.getElementById('partnerForm');
+    const successToast = document.getElementById('successToast');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        successToast.style.display = 'flex';
+        form.reset();
+        successToast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        
+        setTimeout(() => {
+          successToast.style.display = 'none';
+        }, 7000);
+      });
+    }
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none';
+        } else {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'column';
+          navLinks.style.position = 'absolute';
+          navLinks.style.top = '72px';
+          navLinks.style.left = '0';
+          navLinks.style.width = '100%';
+          navLinks.style.background = 'var(--bg-surface)';
+          navLinks.style.padding = '24px';
+          navLinks.style.borderBottom = '1px solid var(--border)';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
